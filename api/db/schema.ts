@@ -10,3 +10,15 @@ export const appMeta = sqliteTable('app_meta', {
   appName: text('app_name').notNull(),
   updatedAt: integer('updated_at', { mode: 'timestamp_ms' }).notNull(),
 })
+
+export const appointments = sqliteTable('appointments', {
+  id: text('id').primaryKey(),
+  patientName: text('patient_name').notNull(),
+  specialty: text('specialty').notNull(),
+  doctor: text('doctor').notNull(),
+  appointmentDate: text('appointment_date').notNull(),
+  appointmentTime: text('appointment_time').notNull(),
+  status: text('status').notNull().default('upcoming'),
+  notes: text('notes'),
+  createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull(),
+})
